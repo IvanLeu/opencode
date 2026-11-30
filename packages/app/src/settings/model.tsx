@@ -19,6 +19,8 @@ export type FollowUpBehavior = Settings["general"]["followUpBehavior"]
 
 export type QuestionSubmitKey = Settings["general"]["questionSubmitKey"]
 
+export type ComposerSubmitKey = Settings["general"]["composerSubmitKey"]
+
 export type BackgroundActivity = Settings["general"]["backgroundActivity"]
 
 export type TimelineWidth = Settings["general"]["timelineWidth"]
@@ -147,6 +149,9 @@ const generalSchema = Persistence.struct({
   // The key that moves a question dock on, or submits it on the last question. The other Enter selects an answer or
   // starts a new line in the custom answer.
   questionSubmitKey: Schema.Literals(["enter", "mod+enter"]),
+  // The key that sends a prompt. In "mod+enter" mode Enter inserts a newline and Shift+Mod+Enter takes the alternate
+  // delivery.
+  composerSubmitKey: Schema.Literals(["enter", "mod+enter"]),
 })
 
 const appearanceSchema = Persistence.struct({
@@ -323,6 +328,7 @@ export const defaultSettings: Settings = {
     mobileTitlebarPosition: "top",
     followUpBehavior: "steer",
     questionSubmitKey: "enter",
+    composerSubmitKey: "enter",
   },
   appearance: { fontSize: 14, mono: "", sans: "", terminal: "", tabLayout: "horizontal", reduceMotion: "system" },
   keybinds: {},
@@ -510,6 +516,13 @@ export const { use: useSettings, provider: SettingsProvider } = createSimpleCont
         ),
         setQuestionSubmitKey(value: QuestionSubmitKey) {
           setStore("general", "questionSubmitKey", value)
+        },
+        composerSubmitKey: withFallback(
+          () => store.general?.composerSubmitKey,
+          defaultSettings.general.composerSubmitKey,
+        ),
+        setComposerSubmitKey(value: ComposerSubmitKey) {
+          setStore("general", "composerSubmitKey", value)
         },
       },
       visibility: {

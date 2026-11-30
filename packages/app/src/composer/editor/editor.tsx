@@ -94,6 +94,7 @@ export type ComposerEditorProps = {
   modelControlsVisible?: boolean
   attachKeybind?: string[]
   attachShortcut?: string
+  submitKey?: "enter" | "mod+enter"
   alternateKeybind?: string[]
   queueFirstKeybind?: string[]
   queueFirstLabel?: string
@@ -386,7 +387,29 @@ export function ComposerEditor(props: ComposerEditorProps) {
 
                 // Safari delivers the Enter that confirms an IME candidate after compositionend, so only its
                 // keyCode 229 shows it belongs to the composition.
-                if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+                if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) {
+                  // With Mod+Enter sending, Enter and Shift+Enter insert a newline and Shift+Mod+Enter takes the
+                  // alternate delivery. On touch, Mod+Return is the touch bar's primary action as before.
+                  if (props.submitKey === "mod+enter") {
+                    if (mod) {
+                      event.preventDefault()
+
+                      if (event.repeat) return
+                      props.controller.submit(!touch() && event.shiftKey ? { alternate: true } : undefined)
+                      return
+                    }
+
+                    if (!touch() && event.altKey) {
+                      event.preventDefault()
+
+                      if (event.repeat) return
+                      props.controller.submit({ first: true })
+                    }
+
+                    return
+                  }
+
+                  if (event.shiftKey) return
                   event.preventDefault()
 
                   if (event.repeat) return

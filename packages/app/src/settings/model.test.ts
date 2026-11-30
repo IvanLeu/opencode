@@ -106,6 +106,7 @@ describe("settings schema", () => {
         mobileTitlebarPosition: "top",
         followUpBehavior: "steer",
         questionSubmitKey: "enter",
+        composerSubmitKey: "enter",
       },
       appearance: {
         fontSize: 14,
@@ -159,6 +160,7 @@ describe("settings schema", () => {
         reasoningMode: 3,
         followUpBehavior: "invalid",
         questionSubmitKey: "invalid",
+        composerSubmitKey: "invalid",
         backgroundActivity: "invalid",
         timelineWidth: "invalid",
         questionComposer: "invalid",
@@ -178,6 +180,7 @@ describe("settings schema", () => {
       timelineDetail: timelinePresets[2].value,
       followUpBehavior: "steer",
       questionSubmitKey: "enter",
+      composerSubmitKey: "enter",
       backgroundActivity: "left",
       timelineWidth: "comfortable",
       sidebarOrganize: "list",

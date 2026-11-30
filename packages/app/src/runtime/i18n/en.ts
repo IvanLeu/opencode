@@ -1329,6 +1329,9 @@ export const dict = {
   "settings.general.row.questionSubmitKey.title": "Submit question answers with",
   "settings.general.row.questionSubmitKey.description":
     "The key that moves to the next question or submits. {{keybind}} selects an answer or starts a new line in your own answer.",
+  "settings.general.row.composerSubmitKey.title": "Send prompts with",
+  "settings.general.row.composerSubmitKey.description":
+    "The key that sends a prompt. {{keybind}} starts a new line.",
   "settings.general.row.pinchZoom.title": "Pinch to zoom",
   "settings.general.row.pinchZoom.description": "Allow trackpad pinch and Ctrl-scroll gestures to zoom",
   "settings.general.row.spellcheck.title": "Spellcheck",

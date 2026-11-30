@@ -10,6 +10,7 @@ import { ExternalLink } from "@/runtime/platform/external-link"
 import { PluginSettingsSections } from "@/runtime/plugin/settings-page-view"
 import {
   type BackgroundActivity,
+  type ComposerSubmitKey,
   type FollowUpBehavior,
   type QuestionSubmitKey,
   type TimelineWidth,
@@ -120,7 +121,10 @@ const FollowUpBehaviorSetting: Component = () => {
     <SettingsRow
       title={language.t("settings.general.row.followUpBehavior.title")}
       description={language.t("settings.general.row.followUpBehavior.description", {
-        keybind: formatKeybind("mod+enter", language.t),
+        keybind: formatKeybind(
+          settings.general.composerSubmitKey() === "mod+enter" ? "shift+mod+enter" : "mod+enter",
+          language.t,
+        ),
       })}
     >
       <Select
@@ -162,6 +166,36 @@ const QuestionSubmitKeySetting: Component = () => {
         placement="bottom-end"
         gutter={6}
         onSelect={(option) => option && settings.general.setQuestionSubmitKey(option.value)}
+      />
+    </SettingsRow>
+  )
+}
+
+const ComposerSubmitKeySetting: Component = () => {
+  const language = useLanguage()
+  const settings = useSettings()
+
+  const options = createMemo((): { value: ComposerSubmitKey; label: string }[] => [
+    { value: "enter", label: formatKeybind("enter", language.t) },
+    { value: "mod+enter", label: formatKeybind("mod+enter", language.t) },
+  ])
+
+  return (
+    <SettingsRow
+      title={language.t("settings.general.row.composerSubmitKey.title")}
+      description={language.t("settings.general.row.composerSubmitKey.description", {
+        keybind: formatKeybind(settings.general.composerSubmitKey() === "enter" ? "shift+enter" : "enter", language.t),
+      })}
+    >
+      <Select
+        data-action="settings-composer-submit-key"
+        options={options()}
+        current={options().find((option) => option.value === settings.general.composerSubmitKey())}
+        value={(option) => option.value}
+        label={(option) => option.label}
+        placement="bottom-end"
+        gutter={6}
+        onSelect={(option) => option && settings.general.setComposerSubmitKey(option.value)}
       />
     </SettingsRow>
   )
@@ -333,6 +367,8 @@ export const SettingsGeneral: Component = () => {
         <FollowUpBehaviorSetting />
 
         <QuestionSubmitKeySetting />
+
+        <ComposerSubmitKeySetting />
 
         <Show when={desktop()}>
           <SettingsRow

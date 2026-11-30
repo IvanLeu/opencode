@@ -1000,6 +1000,30 @@ test("Enter that confirms an IME candidate never sends, even after Safari's earl
   await expect.poll(() => prompts.map((body) => body.text)).toEqual(["にほん"])
 })
 
+test("with Cmd/Ctrl+Enter set to send, Enter and Shift+Enter insert newlines", async ({ page }) => {
+  const prompts: Parameters<NonNullable<MockServerConfig["onPrompt"]>>[0]["body"][] = []
+
+  const view = await openSession(page, {
+    name: "ComposerSubmitKey",
+    seed: { settings: { general: { composerSubmitKey: "mod+enter" } } },
+    onPrompt: (input) => void prompts.push(input.body),
+  })
+
+  await view.editor.fill("first line")
+  await view.editor.press("Enter")
+  await view.editor.press("Shift+Enter")
+  await view.editor.pressSequentially("second line")
+  await expect.poll(() => view.editor.innerText()).toBe("first line\n\nsecond line")
+  expect(prompts).toEqual([])
+
+  await view.editor.press("ControlOrMeta+Enter")
+  await expect.poll(() => prompts.map((body) => body.text)).toEqual(["first line\n\nsecond line"])
+
+  await view.editor.fill("alternate")
+  await view.editor.press("ControlOrMeta+Shift+Enter")
+  await expect.poll(() => prompts.map((body) => body.text)).toEqual(["first line\n\nsecond line", "alternate"])
+})
+
 test.describe("touch keyboard", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 

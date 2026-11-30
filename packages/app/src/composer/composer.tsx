@@ -13,6 +13,7 @@ import { DialogSelectModel, ModelSelectorDrawer } from "@/providers/models/selec
 import { DialogSelectModelUnpaid } from "@/providers/models/unpaid"
 import { formatKeybind, useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
+import { useSettings } from "@/settings/model"
 import { useUsageFormat } from "@/usage/format"
 import type { ModelBadge } from "@/usage/limits"
 import type { ComposerModel } from "./model"
@@ -34,6 +35,7 @@ export function Composer(props: {
   const dialog = useDialog()
   const command = useCommand()
   const language = useLanguage()
+  const settings = useSettings()
 
   const modelName = () => {
     const preview = props.model.model.preview
@@ -70,7 +72,12 @@ export function Composer(props: {
         modelControlsVisible={!props.model.model.loading || !!props.model.model.preview}
         attachKeybind={command.keybindParts("file.attach")}
         attachShortcut={command.keybind("file.attach")}
-        alternateKeybind={[formatKeybind("mod", language.t), "↵"]}
+        submitKey={settings.general.composerSubmitKey()}
+        alternateKeybind={
+          settings.general.composerSubmitKey() === "mod+enter"
+            ? [formatKeybind("mod", language.t), formatKeybind("shift", language.t), "↵"]
+            : [formatKeybind("mod", language.t), "↵"]
+        }
         queueFirstKeybind={[formatKeybind("alt", language.t), "↵"]}
         queueFirstLabel={language.t("session.queue.first")}
         exitShellKeybind={[formatKeybind("esc", language.t)]}

@@ -71,6 +71,12 @@ export const clientSettings: Entry<SettingsRootTab>[] = [
   },
   {
     tab: "general",
+    label: "settings.general.row.composerSubmitKey.title",
+    target: "settings-composer-submit-key",
+    keywords: "prompt enter ctrl cmd shift submit send keyboard newline multiline",
+  },
+  {
+    tab: "general",
     label: "settings.general.row.pinchZoom.title",
     target: "settings-pinch-zoom",
     available: "desktop",
